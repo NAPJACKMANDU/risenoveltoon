@@ -193,7 +193,7 @@ export const CommentSection = ({
                       >
                         ♥ {reply.likeCount}
                       </button>
-                    </div>
+                      </div>
                         </div>
                       </div>
                     ))}

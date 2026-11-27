@@ -30,6 +30,7 @@ export const myPageApi = async () => {
 
 // 정보 변경
 export const informationChangeApi = async (myPageInfo : InfoChangeData) => {
+    console.log("myPageInfo", myPageInfo)
     const response = await api.post("/informationChange", myPageInfo)
     return response;
 };

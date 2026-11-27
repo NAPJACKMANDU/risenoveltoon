@@ -8,6 +8,8 @@ import { informationChangeApi } from '../api/joinLoginApi';
 import { DuplicateCheck, PurchaseModal } from '../common/modalCom';
 import type { FormErrors } from '../interface/types/auth';
 import { cpNameValue } from '../utils/validation';
+import UploadImage, { type CloudinaryUploadResponse } from '../routes/imageRoute.tsx';
+
 
 function EditInfo() {
     const navigate = useNavigate();
@@ -17,6 +19,7 @@ function EditInfo() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalMessage, setModalMessage] = useState('');
     const [nextPageOpen, setNextPageOpen] = useState(false);
+    const [profileImageData, setProfileImageData] = useState<CloudinaryUploadResponse>({});
 
     const storedUser = localStorage.getItem("userInfo")
     const userInfo = storedUser ? JSON.parse(storedUser) : null;
@@ -33,9 +36,11 @@ function EditInfo() {
         if (Boolean(errors.nickname) || Boolean(errors.cpName)) {
         return; // 에러 있으면 API 호출 자체를 막음
         }
+ 
+        const profileImageId = profileImageData.public_id || '';
 
         try {
-            const response = await informationChangeApi({ nickname, cpName });
+            const response = await informationChangeApi({ nickname, cpName, profileImageId});
              if(response) {
                     if(storedUser) {
                         const parsed = JSON.parse(storedUser);
@@ -43,6 +48,7 @@ function EditInfo() {
                             ...parsed,
                             nickname: nickname === '' ? userInfo.nickname : nickname ,
                             cpName: cpName === '' ? userInfo.cpName : cpName ,
+                            
                         };
                         localStorage.setItem("userInfo", JSON.stringify(updated));
                     }
@@ -95,16 +101,8 @@ function EditInfo() {
             <main className="scroll-content">
                 {/* 프로필 이미지 업로드 영역 */}
                 <div className="profile-upload-container">
-                    <div className="profile-image-wrapper">
-                        {/* 임시 다마고치 이미지 (실제 이미지 경로로 대체 가능) */}
-                        <img
-                            src="https://via.placeholder.com/110"
-                            alt="프로필 캐릭터"
-                            className="profile-img"
-                        />
-                        <div className="camera-icon-badge">
-                            📷
-                        </div>
+                    <div>
+                        <UploadImage onUploaded={setProfileImageData} />
                     </div>
                 </div>
 
