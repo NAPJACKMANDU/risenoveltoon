@@ -1,5 +1,3 @@
-import type { CloudinaryUploadResponse } from "../../routes/imageRoute";
-
 // 회원가입
 export interface SignUpForm {
     userId: string;
@@ -31,7 +29,7 @@ export interface UserFormData {
     cpName? : string;
 }
 
-// 닉네임, CP네임 변경 
+// 닉네임, CP 이름, 프로필 사진  변경 
 export interface InfoChangeData {
     nickname? : string;
     cpName? : string;
@@ -48,4 +46,5 @@ export interface MyPageData {
     author? : string;
     type? : string;
     toonUrl? : string;
+    profileUrl? : string;
 }

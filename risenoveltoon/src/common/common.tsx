@@ -1,5 +1,4 @@
 import { useState, type ChangeEvent } from "react";
-import type { novelToonListData, NovelToonListProps } from "../interface/types/novelToon";
 
 export const useWindowScrollTop = () => {
   const [categoryId, setCategoryId] = useState('all');

@@ -48,7 +48,7 @@ function EditInfo() {
                             ...parsed,
                             nickname: nickname === '' ? userInfo.nickname : nickname ,
                             cpName: cpName === '' ? userInfo.cpName : cpName ,
-                            
+                            profileUrl : profileImageId === '' ? userInfo.profileImageId : profileImageId
                         };
                         localStorage.setItem("userInfo", JSON.stringify(updated));
                     }

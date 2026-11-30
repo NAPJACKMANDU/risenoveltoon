@@ -25,6 +25,7 @@ export const loginApi = async(loginForm: LoginForm) => {
 // 마이페이지 진입
 export const myPageApi = async () => {
     const response = await api.post("/myPage")
+    console.log(response);
     return response;
 };
 

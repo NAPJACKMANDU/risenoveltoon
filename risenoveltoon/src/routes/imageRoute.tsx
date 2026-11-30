@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import styled from "styled-components";
+import { getProfileImageSrc } from "../utils/profile";
 
 interface Box {
   url: string;
@@ -28,6 +29,11 @@ const UploadImage = ({ onUploaded }: UploadImageProps) => {
     if (!cloudName) {
       throw new Error("VITE_CLOUD_NAME 환경 변수가 설정되지 않았습니다.");
     }
+
+    const storedUser = localStorage.getItem("userInfo")
+    const userInfo = storedUser ? JSON.parse(storedUser) : null;
+    
+    setImage(getProfileImageSrc(userInfo.profileUrl));
 
     const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
       method: "POST",

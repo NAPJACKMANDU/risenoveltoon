@@ -3,7 +3,6 @@ import {useEffect, useRef, useState} from "react";
 import { mainToonNovelApi } from '../api/toonNovelApi.tsx';
 import type { MyPageData } from '../interface/types/auth.tsx';
 import { myPageApi } from '../api/joinLoginApi.tsx';
-import { PurchaseModal } from '../common/modalCom.tsx';
 
 export function useToonNovelData() {
 
@@ -36,7 +35,7 @@ export function useMyPageData() {
     const calledRef = useRef(false);
     const [modalMessage, setModalMessage] = useState('');
     const [isInfoNotTokenModalOpen, setIsInfoNotTokenModalOpen] = useState(false);
-    const [userData, setUserData] = useState<MyPageData[] | null>(null);
+    const [userData, setUserData] = useState<MyPageData[]>([]);
 
     const handleConfirmAndNavigate = () => {
         setIsInfoNotTokenModalOpen(false);

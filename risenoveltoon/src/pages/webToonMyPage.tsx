@@ -12,15 +12,14 @@ import {useState} from "react";
 import { PurchaseModal } from '../common/modalCom.tsx';
 import { useMyPageData } from '../hooks/toonNovelDataHook.tsx';
 import { useWindowScrollTop } from '../common/common.tsx';
+import { getProfileImageSrc } from '../utils/profile.tsx';
 
 export const MyPage = () => {
-    // 샘플 데이터 배열
     const navigate = useNavigate();
     const [isBuyListOpen,setIsBuyListOpen] = useState(true);
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo") ?? "{}");
     const cpName = userInfo?.cpName ?? "";
-
 
     const buyListUpDown = () => {
         setIsBuyListOpen(!isBuyListOpen);
@@ -45,6 +44,10 @@ export const MyPage = () => {
             </div>
         );
     }
+
+    const profileImageSrc = getProfileImageSrc(userData[0]?.profileUrl);
+    console.log("profileImageSrc : " ,profileImageSrc)
+
     return (
         <div className="mypage-container">
             {/* 상단 헤더 */}
@@ -55,8 +58,7 @@ export const MyPage = () => {
             <section className="profile-section">
                 <div className="profile-info">
                     <div className="profile-image-wrapper">
-                        {/* 임시 캐릭터 이미지 대체 */}
-                        <div className="profile-img">🐰</div>
+                        <img className="profile-img" src={profileImageSrc} alt="프로필 사진" />
                     </div>
                     <div className="profile-text">
                         <h2 className="nickname">{userData?.[0]?.nickname}</h2>
@@ -87,7 +89,7 @@ export const MyPage = () => {
                 </div>
             </header>
                 {/* 3. 필터 카테고리 탭 */}
-
+ 
             {isBuyListOpen && (
                 <>
                 <div className="myPageCategory-wrapper">
@@ -104,7 +106,7 @@ export const MyPage = () => {
                     <FiChevronRight onClick={() => navigate("/buyToonList")}  size={20} className="arrow-icon" />
                 </div>
             {/* 리스트 목록 */}
-            <CategoryButton listData = {userData} categoryId={categoryId} />
+            <CategoryButton listData =  {userData} categoryId={categoryId} />
                 </>
             )}
                 <ToonMainBottom/>
