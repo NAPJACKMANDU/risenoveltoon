@@ -1,6 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import styled from "styled-components";
-import { getProfileImageSrc } from "../utils/profile";
 
 interface Box {
   url: string;
@@ -13,11 +12,12 @@ export interface CloudinaryUploadResponse {
 }
 
 interface UploadImageProps {
+  initProfileUrl : string;
   onUploaded: (ProfilePhotoData :CloudinaryUploadResponse) => void;
 }
 
-const UploadImage = ({ onUploaded }: UploadImageProps) => {
-  const [image, setImage] = useState("");
+const UploadImage = ({ initProfileUrl = "", onUploaded }: UploadImageProps) => {
+  const [image, setImage] = useState(initProfileUrl);
   const [uploadError, setUploadError] = useState("");
 
   const imageUploader = async (file: File): Promise<CloudinaryUploadResponse> => {
@@ -29,11 +29,6 @@ const UploadImage = ({ onUploaded }: UploadImageProps) => {
     if (!cloudName) {
       throw new Error("VITE_CLOUD_NAME 환경 변수가 설정되지 않았습니다.");
     }
-
-    const storedUser = localStorage.getItem("userInfo")
-    const userInfo = storedUser ? JSON.parse(storedUser) : null;
-    
-    setImage(getProfileImageSrc(userInfo.profileUrl));
 
     const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
       method: "POST",
@@ -78,7 +73,7 @@ const UploadImage = ({ onUploaded }: UploadImageProps) => {
   return (
     <div className="profile-image-wrapper" 
     onClick={imageUploadBtn}>
-      {image ? <Box className="profile-img" url={image}></Box> : <Box className="profile-img" url="/profile.png"></Box>}
+      {image? <Box className="profile-img" url={image}></Box> : <Box className="profile-img" url="/profile.png"></Box>}
       <input ref={inputRef} type="file" accept="image/*" onChange={fileChange} hidden />
       <button
         type="button"

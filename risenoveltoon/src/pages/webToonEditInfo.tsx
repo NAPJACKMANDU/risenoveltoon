@@ -3,23 +3,35 @@ import '../css/webToonEditInfoCss.css';
 import "../css/componentsCss.css"
 import {ToonMainBottom} from "../common/webToonMainCom";
 import {BackButton} from "../hooks/functionComHook";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import { informationChangeApi } from '../api/joinLoginApi';
 import { DuplicateCheck, PurchaseModal } from '../common/modalCom';
 import type { FormErrors } from '../interface/types/auth';
 import { cpNameValue } from '../utils/validation';
 import UploadImage, { type CloudinaryUploadResponse } from '../routes/imageRoute.tsx';
+import { getProfileImageSrc } from '../utils/profile.tsx';
 
 
 function EditInfo() {
     const navigate = useNavigate();
+    const location = useLocation();
+    const {profileImageSrc} = location.state || {};
+
     const [nickname, setNickname] = useState('');
     const [cpName, setCpName] = useState('');
     const [errors, setErrors] = useState<FormErrors>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalMessage, setModalMessage] = useState('');
     const [nextPageOpen, setNextPageOpen] = useState(false);
+
+    // 사진을 새로 업로드했을 때만 채워지는 state
     const [profileImageData, setProfileImageData] = useState<CloudinaryUploadResponse>({});
+    
+    // 화면에 보여줄 이미지: 새로 올린 게 있으면 그걸, 없으면 기존 URL
+    const previewUrl = profileImageData.secure_url || getProfileImageSrc(profileImageSrc) || '' ;
+    console.log("profileImageData.secure_url : " ,profileImageData.secure_url)
+    console.log("profileImageSrc : " ,profileImageSrc)
+    console.log("previewUrl :" , previewUrl)
 
     const storedUser = localStorage.getItem("userInfo")
     const userInfo = storedUser ? JSON.parse(storedUser) : null;
@@ -36,7 +48,7 @@ function EditInfo() {
         if (Boolean(errors.nickname) || Boolean(errors.cpName)) {
         return; // 에러 있으면 API 호출 자체를 막음
         }
- 
+        
         const profileImageId = profileImageData.public_id || '';
 
         try {
@@ -48,7 +60,6 @@ function EditInfo() {
                             ...parsed,
                             nickname: nickname === '' ? userInfo.nickname : nickname ,
                             cpName: cpName === '' ? userInfo.cpName : cpName ,
-                            profileUrl : profileImageId === '' ? userInfo.profileImageId : profileImageId
                         };
                         localStorage.setItem("userInfo", JSON.stringify(updated));
                     }
@@ -102,7 +113,7 @@ function EditInfo() {
                 {/* 프로필 이미지 업로드 영역 */}
                 <div className="profile-upload-container">
                     <div>
-                        <UploadImage onUploaded={setProfileImageData} />
+                        <UploadImage initProfileUrl={previewUrl} onUploaded={setProfileImageData} />
                     </div>
                 </div>
 
