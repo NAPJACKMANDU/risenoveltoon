@@ -46,5 +46,5 @@ export interface MyPageData {
     author? : string;
     type? : string;
     toonUrl? : string;
-    profileUrl? : string;
+    profileId? : string;
 }

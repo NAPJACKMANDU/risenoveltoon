@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import styled from "styled-components";
 
 interface Box {
@@ -19,6 +19,10 @@ interface UploadImageProps {
 const UploadImage = ({ initProfileUrl = "", onUploaded }: UploadImageProps) => {
   const [image, setImage] = useState(initProfileUrl);
   const [uploadError, setUploadError] = useState("");
+
+  useEffect(() => {
+    setImage(initProfileUrl);
+  }, [initProfileUrl]);
 
   const imageUploader = async (file: File): Promise<CloudinaryUploadResponse> => {
     const data = new FormData();
@@ -45,8 +49,7 @@ const UploadImage = ({ initProfileUrl = "", onUploaded }: UploadImageProps) => {
     if (!imageUrl) {
       throw new Error("업로드 응답에 이미지 주소가 없습니다.");
     }
-    console.log(imageUrl);
-    console.log("uploaded", uploaded)
+    
     return uploaded ;
   };
 
@@ -62,8 +65,7 @@ const UploadImage = ({ initProfileUrl = "", onUploaded }: UploadImageProps) => {
     setUploadError("");
     try {
       const photoUrl = await imageUploader(file)
-      console.log("photoUrl", photoUrl)
-      setImage(photoUrl.secure_url || '');
+      setImage(photoUrl.secure_url ?? photoUrl.url ?? '');
       onUploaded(photoUrl)
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "이미지 업로드 중 오류가 발생했습니다.");

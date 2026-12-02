@@ -45,7 +45,7 @@ export const MyPage = () => {
         );
     }
 
-    const profileImageSrc = getProfileImageSrc(userData[0]?.profileUrl);
+    const profileImageSrc = getProfileImageSrc(userData[0]?.profileId);
 
     return (
         <div className="mypage-container">
@@ -64,7 +64,7 @@ export const MyPage = () => {
                         <span className="hashtag">{cpName}</span>
                     </div>
                 </div>
-                <button onClick={() => navigate("/webToonEditInfo", {state: {profileImageSrc : userData[0]?.profileUrl}} )}  
+                <button onClick={() => navigate("/webToonEditInfo", {state: {profileImageSrc : userData[0]?.profileId}})}  
                         className="edit-btn">정보 수정</button>
             </section>
 

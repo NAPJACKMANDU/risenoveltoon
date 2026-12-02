@@ -25,13 +25,11 @@ export const loginApi = async(loginForm: LoginForm) => {
 // 마이페이지 진입
 export const myPageApi = async () => {
     const response = await api.post("/myPage")
-    console.log(response);
     return response;
 };
 
 // 정보 변경
 export const informationChangeApi = async (myPageInfo : InfoChangeData) => {
-    console.log("myPageInfo", myPageInfo)
     const response = await api.post("/informationChange", myPageInfo)
     return response;
 };

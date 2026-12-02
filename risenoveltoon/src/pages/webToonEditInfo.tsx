@@ -29,9 +29,6 @@ function EditInfo() {
     
     // 화면에 보여줄 이미지: 새로 올린 게 있으면 그걸, 없으면 기존 URL
     const previewUrl = profileImageData.secure_url || getProfileImageSrc(profileImageSrc) || '' ;
-    console.log("profileImageData.secure_url : " ,profileImageData.secure_url)
-    console.log("profileImageSrc : " ,profileImageSrc)
-    console.log("previewUrl :" , previewUrl)
 
     const storedUser = localStorage.getItem("userInfo")
     const userInfo = storedUser ? JSON.parse(storedUser) : null;
