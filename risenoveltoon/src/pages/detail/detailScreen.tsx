@@ -18,7 +18,7 @@ export default function Detail() {
     const [novelToonEpisodesData, setUseNovelToonEpisodesData] = useState<Episode[] | null>(null);
 
     const { state } = useLocation();
-
+    console.log("state : " , state)
     useEffect(() => {
         const contentId = state?.contentId;
         if (contentId == null) return;
@@ -28,7 +28,6 @@ export default function Detail() {
         async function loadEpisodes() {
             try {
                 const response = await novelToonEpisodesDataApi(contentId);
-                
                 if (isCurrent) {
                     setUseNovelToonEpisodesData(response.data.data);
                 }
@@ -101,7 +100,7 @@ export default function Detail() {
                     <div className="stats-and-like-row">
                         <div className="stats-group">
                             <span className="stat-item">👁️{state?.views.toLocaleString() || "0"}</span>
-                            <span className="stat-item" onClick={() => setIsCommentOpen(true)}  >💬1,583 &gt;</span>
+                            <span className="stat-item" onClick={() => setIsCommentOpen(true)}  >💬{state.commentCount} &gt;</span>
                         </div>
                         <button 
                             onClick={handleClick} 

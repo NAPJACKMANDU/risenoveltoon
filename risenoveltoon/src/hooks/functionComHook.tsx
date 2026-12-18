@@ -85,7 +85,7 @@ export const CategoryButton = ({listData, categoryId} : NovelToonListProps & Cat
 // 댓글 페이지 불러오는 공통
 export const fetchComments = async (contentId: number) => {
     const response = await commentListApi(contentId);
-    const commentData = response.data;
+    const commentData = response.data.comments;
 
     // 부모 댓글만 최상위로
     const newComments = commentData
@@ -101,6 +101,7 @@ export const fetchComments = async (contentId: number) => {
               parentId: item.parentId,
               isLiked: false,
               isMyComment: true,
+              commentCount : response.data.commentCount,
               replies: commentData
                 .filter((r: any) => item.commentId === r.parentId)
                 .map((r: any) => ({

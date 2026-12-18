@@ -15,7 +15,7 @@ export default function PointShop() {
         {id : 6, coin : '10,000P'}
     ];
     const [isCheck, setiscCheck] = useState(1);
-
+ 
     return (
         <div className="mobile-container">
             {/* 📱 상단 헤더 고정 */}
@@ -44,7 +44,7 @@ export default function PointShop() {
                 </div>
 
                 <div className="terms-text">
-                    <span>[필수] 결제 서비스 이용 약관, 개인정보 처리 동의</span>
+                    <button>[필수] 결제 서비스 이용 약관, 개인정보 처리 동의</button>
                     <span>〉</span>
                 </div>
 

@@ -36,6 +36,7 @@ export const CommentSection = ({
       const loadComments = async () => {
         try {
           const newComments = await fetchComments(contentId); 
+          console.log("newComments : ", newComments)
           setComments(newComments);
         } catch (error) {
           console.error("댓글 불러오기 실패:", error);

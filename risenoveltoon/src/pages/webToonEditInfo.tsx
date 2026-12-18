@@ -168,5 +168,5 @@ function EditInfo() {
         </div>
     );
 }
-
+ 
 export default EditInfo;
