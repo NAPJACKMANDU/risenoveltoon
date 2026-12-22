@@ -15,15 +15,18 @@ export default function Detail() {
     const [isCommentOpen, setIsCommentOpen] = useState<boolean>(false);
 
     const [isLoveOn, setIsLoveOn] = useState<boolean>(false);
+    const [likeCount, setLikeCount] = useState<number>(0);
+    const [commentCount, setCommentCount] = useState<number>(0);
     const [novelToonEpisodesData, setUseNovelToonEpisodesData] = useState<Episode[] | null>(null);
 
     const { state } = useLocation();
-    console.log("state : " , state)
     useEffect(() => {
         const contentId = state?.contentId;
         if (contentId == null) return;
 
         let isCurrent = true;
+        setLikeCount(Number(state?.likeCount ?? 0));
+        setCommentCount(Number(state?.commentCount ?? 0));
 
         async function loadEpisodes() {
             try {
@@ -61,6 +64,7 @@ export default function Detail() {
         e.preventDefault();
         const newLoveState = !isLoveOn;
         setIsLoveOn(newLoveState);
+        setLikeCount((current) => Math.max(0, current + (newLoveState ? 1 : -1)));
         await updateLoveState(newLoveState);
     };
 
@@ -68,9 +72,11 @@ export default function Detail() {
         try {
             await setLoveStateApi({loveOn : newLoveState, contentId: state?.contentId });
             const updatedData = await fetchEpisodesApi(state?.contentId);
-            setIsLoveOn(updatedData.data);
+            setIsLoveOn(Boolean(updatedData.data));
         } catch (error: any) {
             console.error(error);
+            setIsLoveOn(!newLoveState);
+            setLikeCount((current) => Math.max(0, current + (newLoveState ? -1 : 1)));
         }
     };
 
@@ -100,14 +106,14 @@ export default function Detail() {
                     <div className="stats-and-like-row">
                         <div className="stats-group">
                             <span className="stat-item">👁️{state?.views.toLocaleString() || "0"}</span>
-                            <span className="stat-item" onClick={() => setIsCommentOpen(true)}  >💬{state.commentCount} &gt;</span>
+                            <span className="stat-item" onClick={() => setIsCommentOpen(true)}  >💬{commentCount} &gt;</span>
                         </div>
                         <button 
                             onClick={handleClick} 
                             className={`like-btn ${isLoveOn ? "active" : ""}`}
                         >
                             <span className="heart-icon">{isLoveOn ? "❤️" : "🤍"}</span>
-                            <span className="like-count">6,308</span>
+                            <span className="like-count">{likeCount}</span>
                         </button>
                     </div>
 
@@ -130,7 +136,7 @@ export default function Detail() {
                 {/* 에피소드 리스트 */}
                 <div className="episode-list">
                     {novelToonEpisodesData?.map((item, idx) => (
-                        <div onClick={() => navigate("/webToonDetail")} className="episode-item" key={idx}>
+                        <div onClick={() => navigate("/webToonDetail")} className="episode-item " key={idx}>
                             <div className="episode-left">
                                 <div className="episode-thumb" />
                                 <div className="episode-meta">
@@ -157,7 +163,8 @@ export default function Detail() {
             <CommentSection
                 isOpen = {isCommentOpen}
                 onClose={() => setIsCommentOpen(false)}
-                contentId={state?.contentId}/>
+                contentId={state?.contentId}
+                onCommentCountChange={setCommentCount}/>
         </div>
         
     );

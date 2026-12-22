@@ -45,7 +45,10 @@ export const RouterSetting = () => {
             <Route path={TOONVIEWER_PATH()} element={<PrivateRoute><ToonViewer/></PrivateRoute>}></Route>
             <Route path={WEBTOONLIST_PATH()} element={<WebToonMemberList/>}></Route>
             <Route path={WEBTOONDETAIL_PATH()} element={<WebToonDetail/>}></Route>
-            <Route path={COMMANTSECTION_PATH()} element={<CommentSection/>}></Route>
+            <Route
+                path={COMMANTSECTION_PATH()}
+                element={<CommentSection isOpen={true} onClose={() => {}} contentId={0} />}
+            ></Route>
         </Routes>
     )
 }

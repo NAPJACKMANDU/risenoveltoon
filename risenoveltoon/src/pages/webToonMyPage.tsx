@@ -106,10 +106,13 @@ export const MyPage = () => {
                     <FiChevronRight onClick={() => navigate("/buyToonList")}  size={20} className="arrow-icon" />
                 </div>
             {/* 리스트 목록 */}
-            <CategoryButton listData =  {userData} categoryId={categoryId} />
+            {userData?.[0]?.contentId ? 
+                (<CategoryButton listData={userData} categoryId={categoryId} />)
+                : (<span className='notBuy-content'>구매한 작품이 존재하지 않습니다.</span>)
+            }
                 </>
             )}
-                <ToonMainBottom/>
+            <ToonMainBottom/>
         </div>
     );
 };

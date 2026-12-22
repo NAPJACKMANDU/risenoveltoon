@@ -92,7 +92,10 @@ export const BuyToonlist = () => {
                 </div>
             </header>
             {/* 4. 스크롤되는 리스트 영역 */}
-            <CategoryButton listData = {filteredData} categoryId={categoryId}/>
+            {userData?.[0]?.contentId ? 
+                (<CategoryButton listData={userData} categoryId={categoryId} />)
+                : (<span className='notBuy-content'>구매한 작품이 존재하지 않습니다.</span>)
+            }
             <ToonMainBottom/>
         </div>
     );

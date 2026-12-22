@@ -48,6 +48,7 @@ export function useMyPageData() {
         async function fetchData() {
             try {
                 const response = await myPageApi();
+                console.log(response)
                 setUserData(response.data.data);
             } catch (error: any) {
                 setModalMessage(error.response?.data?.detail ?? "정보를 불러오지 못 했습니다.");

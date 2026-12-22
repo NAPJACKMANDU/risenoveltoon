@@ -13,15 +13,16 @@ interface CommentSectionProps {
   onAddComment?: (content: string) => void;
   onDeleteComment?: (commentId: number) => void;
   onToggleLike?: (commentId: number) => void;
+  onCommentCountChange?: (count: number) => void;
 }
 
 export const CommentSection = ({
   isOpen,
   onClose,
   contentId,
-  onAddComment,
   onDeleteComment,
   onToggleLike,
+onCommentCountChange,
 }: CommentSectionProps) => {
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [commentText, setcommentText] = useState("");
@@ -36,14 +37,27 @@ export const CommentSection = ({
       const loadComments = async () => {
         try {
           const newComments = await fetchComments(contentId); 
-          console.log("newComments : ", newComments)
           setComments(newComments);
+          const totalCount = newComments.reduce(
+            (total: number, comment: CommentItem) => total + 1 + (comment.replies?.length ?? 0),
+            0
+          );
+          onCommentCountChange?.(totalCount);
         } catch (error) {
           console.error("댓글 불러오기 실패:", error);
         }
       };
       loadComments();
-    }, [contentId]);
+    }, [contentId, isOpen, onCommentCountChange]);
+
+  const updateComments = (newComments: CommentItem[]) => {
+    setComments(newComments);
+    const totalCount = newComments.reduce(
+      (total, comment) => total + 1 + (comment.replies?.length ?? 0),
+      0
+    );
+    onCommentCountChange?.(totalCount);
+  };
 
         //  ,[]) < 여기 안의 값 : 이 값이 바뀌면 다시 렌더링 되어라
         if (!isOpen) return null;
@@ -55,7 +69,7 @@ export const CommentSection = ({
 
     await commentHandlerApi({commentText : commentText, contentId : contentId, parentId : parentId})
     const newComment = await fetchComments(contentId);
-    setComments(newComment);
+    updateComments(newComment);
    
     setcommentText("");
     setReplycommentText("");
@@ -65,15 +79,21 @@ export const CommentSection = ({
   const handleLikeToggle = (commentId: number) => {
     setComments((prev) =>
       prev.map((item) => {
-        if (item.commentId === commentId) {
-          const updatedIsLiked = !item.isLiked;
-          return {
-            ...item,
-            isLiked: updatedIsLiked,
-            likeCount: updatedIsLiked ? item.likeCount + 1 : item.likeCount - 1,
-          };
-        }
-        return item;
+        const toggleItem = (target: CommentItem): CommentItem =>
+          target.commentId === commentId
+            ? {
+                ...target,
+                isLiked: !target.isLiked,
+                likeCount: target.isLiked
+                  ? Math.max(0, target.likeCount - 1)
+                  : target.likeCount + 1,
+              }
+            : target;
+
+        return {
+          ...toggleItem(item),
+          replies: item.replies?.map(toggleItem),
+        };
       })
     );
     if (onToggleLike) onToggleLike(commentId);
@@ -82,7 +102,7 @@ export const CommentSection = ({
   const handleDelete = async(commentId: number) => {
     await deleteCommentApi(commentId);
     const newComment = await fetchComments(contentId);
-    setComments(newComment);
+    updateComments(newComment);
     if (onDeleteComment) onDeleteComment(commentId);
   };
 
@@ -94,7 +114,12 @@ export const CommentSection = ({
           <div className="drag-handle" />
           <div className="comment-header-row">
             <h3 className="commentz-title">
-              댓글 <span className="comment-count">{comments.length}</span>
+              댓글 <span className="comment-count">
+                {comments.reduce(
+                  (total, comment) => total + 1 + (comment.replies?.length ?? 0),
+                  0
+                )}
+              </span>
             </h3>
             <button type="button" className="btn-close-comment" onClick={onClose}>
               ✕
