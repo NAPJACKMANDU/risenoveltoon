@@ -33,6 +33,11 @@ function EditInfo() {
     const storedUser = localStorage.getItem("userInfo")
     const userInfo = storedUser ? JSON.parse(storedUser) : null;
     const hasError = Boolean(errors.nickname) || Boolean(errors.cpName);
+    const hasChanges = Boolean(
+        (nickname && nickname !== userInfo?.nickname) ||
+        (cpName && cpName !== userInfo?.cpName) ||
+        profileImageData.public_id
+    );
     
     const handleConfirmAndNavigate = () => {
             setIsModalOpen(false); // 모달 닫고
@@ -43,7 +48,7 @@ function EditInfo() {
         e.preventDefault;
         
         if (Boolean(errors.nickname) || Boolean(errors.cpName)) {
-        return; // 에러 있으면 API 호출 자체를 막음
+        return; 
         }
         
         const profileImageId = profileImageData.public_id || '';
@@ -151,7 +156,7 @@ function EditInfo() {
                     onClick={informationChange} 
                     type="button" 
                     className="btn-continue"
-                    disabled={hasError}
+                    disabled={hasError || !hasChanges}
                 >
                     변경
                 </button>
